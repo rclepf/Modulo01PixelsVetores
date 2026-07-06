@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 1: A Era dos Pixels e Vetores</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-main: #0b0c10;
+            --bg-card: #1f2833;
+            --text-primary: #c5c6c7;
+            --text-light: #ffffff;
+            --pixel-color: #4ed9a9;
+            --iso-color: #a370f7;
+            --vector-color: #ff4a5a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        /* Hero Section */
+        header {
+            background: linear-gradient(135deg, #1f2833 0%, #0b0c10 100%);
+            padding: 80px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--pixel-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+            pointer-events: none;
+        }
+
+        .uc-badge {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 9px;
+            background-color: var(--pixel-color);
+            color: var(--bg-main);
+            padding: 6px 12px;
+            display: inline-block;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        header h1 {
+            color: var(--text-light);
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+
+        header p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            color: #9aa0a6;
+        }
+
+        /* Navigation Grid */
+        .nav-container {
+            max-width: 1100px;
+            margin: -30px auto 50px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 0 20px;
+        }
+
+        .nav-card {
+            background-color: #151a22;
+            border: 2px solid #2d3748;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .nav-card.p-link:hover { border-color: var(--pixel-color); box-shadow: 0 0 15px rgba(78,217,169,0.3); }
+        .nav-card.i-link:hover { border-color: var(--iso-color); box-shadow: 0 0 15px rgba(163,112,247,0.3); }
+        .nav-card.v-link:hover { border-color: var(--vector-color); box-shadow: 0 0 15px rgba(255,74,90,0.3); }
+
+        /* Main Content */
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 60px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            border-left: 6px solid #fff;
+        }
+
+        #pixel-art { border-left-color: var(--pixel-color); }
+        #isometric { border-left-color: var(--iso-color); }
+        #vector { border-left-color: var(--vector-color); }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #2d3748;
+            padding-bottom: 15px;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            color: var(--text-light);
+        }
+
+        .section-header .icon-tag {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 10px;
+            margin-left: 15px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            border: 1px solid currentColor;
+        }
+
+        p.intro-text {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            color: #e2e8f0;
+        }
+
+        /* Tech Specs Grid */
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .spec-box {
+            background-color: #151a22;
+            padding: 20px;
+            border-radius: 6px;
+            border-top: 3px solid #2d3748;
+        }
+
+        .spec-box h3 {
+            color: var(--text-light);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        /* Game References Gallery */
+        .gallery-title {
+            margin: 40px 0 20px 0;
+            color: var(--text-light);
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .game-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .game-card {
+            background-color: #151a22;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid #2d3748;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            border-color: #4a5568;
+        }
+
+        .game-thumb {
+            height: 160px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: #0b0c10;
+        }
+
+        /* Mapeamento das imagens locais enviadas */
+        .thumb-pixel-1 { background-image: url('MetalSlug.jpeg'); }
+        .thumb-pixel-2 { background-image: url('Celeste.jpg'); }
+        .thumb-pixel-3 { background-image: url('ChronoTrigger.jpg'); }
+        
+        .thumb-iso-1 { background-image: url('Hades.jpeg'); }
+        .thumb-iso-2 { background-image: url('Diablo2.jpeg'); }
+        .thumb-iso-3 { background-image: url('MonumentValley.jpeg'); }
+
+        .thumb-vec-1 { background-image: url('Guacamelee.jpeg'); }
+        .thumb-vec-2 { background-image: url('CastleCrashers.jpeg'); }
+        .thumb-vec-3 { background-image: url('Asteroids.jpeg'); background-size: contain; } /* Mantém a proporção do arcade clássico */
+
+        .game-info {
+            padding: 20px;
+            flex-grow: 1;
+        }
+
+        .game-info h4 {
+            color: var(--text-light);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .game-info p {
+            font-size: 0.9rem;
+            color: #a0aec0;
+            line-height: 1.5;
+        }
+
+        /* Interactive Demo Box (Visual Example) */
+        .interactive-demo {
+            background: #0b0c10;
+            border: 1px dashed #2d3748;
+            border-radius: 6px;
+            padding: 25px;
+            margin-top: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .pixel-grid-simulation {
+            display: grid;
+            grid-template-columns: repeat(8, 15px);
+            gap: 2px;
+            margin-bottom: 15px;
+        }
+
+        .pixel-cell {
+            width: 15px;
+            height: 15px;
+            background-color: #1f2833;
+        }
+        .pixel-cell.active { background-color: var(--pixel-color); }
+
+        .iso-cube-simulation {
+            width: 60px;
+            height: 60px;
+            background-color: var(--iso-color);
+            transform: rotateX(60deg) rotateZ(45deg);
+            box-shadow: 10px 10px 0 #553c9a;
+            margin: 20px 0;
+        }
+
+        .vector-scale-simulation {
+            width: 50px;
+            height: 50px;
+            border: 3px solid var(--vector-color);
+            border-radius: 50%;
+            transition: transform 0.5s ease;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--vector-color);
+        }
+        .vector-scale-simulation:hover {
+            transform: scale(2.5);
+        }
+
+        /* Alert/Callout Box */
+        .callout-box {
+            background-color: rgba(163, 112, 247, 0.1);
+            border-left: 4px solid var(--iso-color);
+            padding: 15px;
+            border-radius: 0 6px 6px 0;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.8rem; }
+            section { padding: 20px; }
+            .section-header { flex-direction: column; align-items: flex-start; }
+            .section-header .icon-tag { margin-left: 0; margin-top: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="uc-badge">FUNDAMENTOS DO DESIGN DE ELEMENTOS GRÁFICOS</div>
+        <h1>Módulo 1: A Era dos Pixels e Vetores</h1>
+        <p>Explore as origens da arte digital para jogos. Entenda como limitações de hardware criaram estéticas imortais e aprenda as regras geométricas essenciais do 2D.</p>
+    </header>
+    <br>
+    <br>
+    <div class="nav-container">
+        <a href="#pixel-art" class="nav-card p-link">1. PIXEL ART</a>
+        <a href="#isometric" class="nav-card i-link">2. ESTILO ISOMÉTRICO</a>
+        <a href="#vector" class="nav-card v-link">3. ESTILO VETORIAL</a>
+    </div>
+
+    <main>
+        
+        <section id="pixel-art">
+            <div class="section-header">
+                <h2>1. Pixel Art (A Estética da Restrição)</h2>
+                <span class="icon-tag" style="color: var(--pixel-color);">[8-BIT / 16-BIT]</span>
+            </div>
+            
+            <p class="intro-text">Muito além da nostalgia, a Pixel Art é a arte do controle absoluto. Quando cada pixel individual afeta diretamente a leitura da imagem, estamos trabalhando com uma linguagem visual que nasceu da restrição de memória e hoje brilha como escolha artística atemporal.</p>
+            
+            <div class="interactive-demo">
+                <div class="pixel-grid-simulation">
+                    <div class="pixel-cell"></div><div class="pixel-cell active"></div><div class="pixel-cell active"></div><div class="pixel-cell"></div><div class="pixel-cell"></div><div class="pixel-cell active"></div><div class="pixel-cell active"></div><div class="pixel-cell"></div>
+                    <div class="pixel-cell active"></div><div class="pixel-cell active"></div><div class="pixel-cell active"></div><div class="pixel-cell active"></div><div class="pixel-cell active"></div><div class="pixel-cell active"></div><div class="pixel-cell active"></div><div class="pixel-cell active"></div>
+                    <div class="pixel-cell active"></div><div class="pixel-cell active"></div><div class="pixel-cell active"></div><div class="pixel-cell active"></div><div class="pixel-cell active"></div><div class="pixel-cell active"></div><div class="pixel-cell active"></div><div class="pixel-cell active"></div>
+                    <div class="pixel-cell"></div><div class="pixel-cell active"></div><div class="pixel-cell active"></div><div class="pixel-cell active"></div><div class="pixel-cell active"></div><div class="pixel-cell active"></div><div class="pixel-cell active"></div><div class="pixel-cell"></div>
+                    <div class="pixel-cell"></div><div class="pixel-cell"></div><div class="pixel-cell active"></div><div class="pixel-cell active"></div><div class="pixel-cell active"></div><div class="pixel-cell active"></div><div class="pixel-cell"></div><div class="pixel-cell"></div>
+                    <div class="pixel-cell"></div><div class="pixel-cell"></div><div class="pixel-cell"></div><div class="pixel-cell active"></div><div class="pixel-cell active"></div><div class="pixel-cell"></div><div class="pixel-cell"></div><div class="pixel-cell"></div>
+                </div>
+                <small style="color: #718096;">Simulação de Matriz Rasterizada: Controle cirúrgico de coordenadas</small>
+            </div>
+
+            <div class="specs-grid">
+                <div class="spec-box">
+                    <h3>Dithering (Pontilhado)</h3>
+                    <p>Intercalar pixels de cores alternadas para criar novos tons e degradês sem estourar a paleta restrita do hardware.</p>
+                </div>
+                <div class="spec-box">
+                    <h3>Anti-Aliasing Manual</h3>
+                    <p>Inserir manualmente pixels de tons intermediários nas quinas do desenho para suavizar curvas e "enganar" os olhos dos jogadores.</p>
+                </div>
+                <div class="spec-box">
+                    <h3>Erros de Alunos: Jaggies</h3>
+                    <p>Curvas sem progressão matemática limpa que deixam a arte com aparência quebrada, tremida e sem acabamento profissional.</p>
+                </div>
+            </div>
+
+            <div class="gallery-title">Jogos Marcantes de Referência</div>
+            <div class="game-gallery">
+                <div class="game-card">
+                    <div class="game-thumb thumb-pixel-1"></div>
+                    <div class="game-info">
+                        <h4>Metal Slug</h4>
+                        <p>O ápice da Pixel Art 16-bit com animações complexas, fluidas e ricas em microdetalhes.</p>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <div class="game-thumb thumb-pixel-2"></div>
+                    <div class="game-info">
+                        <h4>Celeste</h4>
+                        <p>Como o minimalismo moderno em baixa resolução (low-res) cria leitura mecânica perfeita para precisão.</p>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <div class="game-thumb thumb-pixel-3"></div>
+                    <div class="game-info">
+                        <h4>Chrono Trigger</h4>
+                        <p>O mestre dos RPGs clássicos, utilizando paletas de cores geniais para ambientar iluminação dramática.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="isometric">
+            <div class="section-header">
+                <h2>2. Estilo Isométrico (A Ilusão da Terceira Dimensão)</h2>
+                <span class="icon-tag" style="color: var(--iso-color);">[2.5D PERSPECTIVE]</span>
+            </div>
+            
+            <p class="intro-text">Como gerar profundidade, tridimensionalidade e navegação vertical em um hardware que só processa planos em 2D? A resposta matemática do design foi o desenvolvimento da perspectiva isométrica.</p>
+            
+            <div class="interactive-demo">
+                <div class="iso-cube-simulation"></div>
+                <small style="color: #718096;">Projeção Isométrica: Simulação de volume matemático sem eixos 3D reais</small>
+            </div>
+
+            <div class="callout-box">
+                <strong>A Regra de Ouro da Proporção 2:1</strong><br>
+                Na matemática padrão, a isometria usa ângulos de 30°. Mas nos jogos digitais antigos, 30° quebrava os pixels. Por isso, usamos a proporção de <strong>avançar 2 pixels para o lado e subir/descer 1 pixel</strong> (gerando um ângulo exato de 26.56°). Isso garante retas limpas e perfeitas!
+            </div>
+
+            <div class="specs-grid">
+                <div class="spec-box">
+                    <h3>Construção por Tiles</h3>
+                    <p>O mundo do jogo é recortado em blocos em formato de losango que se encaixam infinitamente como uma malha perfeita.</p>
+                </div>
+                <div class="spec-box">
+                    <h3>Z-Ordering (Profundidade)</h3>
+                    <p>Mecânica lógica do motor gráfico que define dinamicamente se o sprite do personagem deve ser impresso atrás ou na frente dos elementos do cenário.</p>
+                </div>
+            </div>
+
+            <div class="gallery-title">Jogos Marcantes de Referência</div>
+            <div class="game-gallery">
+                <div class="game-card">
+                    <div class="game-thumb thumb-iso-1"></div>
+                    <div class="game-info">
+                        <h4>Hades</h4>
+                        <p>Mescla cenários isométricos pintados à mão com modelos 3D que se movem de forma integrada na perspectiva.</p>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <div class="game-thumb thumb-iso-2"></div>
+                    <div class="game-info">
+                        <h4>Diablo II</h4>
+                        <p>Popularizou a navegação de exploração e combate sombrio focado na visão isométrica industrial.</p>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <div class="game-thumb thumb-iso-3"></div>
+                    <div class="game-info">
+                        <h4>Monument Valley</h4>
+                        <p>Usa a matemática isométrica clássica para criar ilusões de ótica inspiradas nas obras de M.C. Escher.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="vector">
+            <div class="section-header">
+                <h2>3. Estilo Vetorial (A Geometria Escalável)</h2>
+                <span class="icon-tag" style="color: var(--vector-color);">[INFINITE SCALE]</span>
+            </div>
+            
+            <p class="intro-text">Adeus aos pixels estáticos! O estilo vetorial abandona o mapeamento de grades e passa a desenhar utilizando pontos coordenados, linhas e Curvas de Bézier processadas matematicamente em tempo real.</p>
+            
+            <div class="interactive-demo">
+                <div class="vector-scale-simulation">SVG</div>
+                <small style="color: #718096; margin-top: 15px;">Passe o mouse (ou toque) na esfera acima para simular a escalabilidade infinita sem perda de definição!</small>
+            </div>
+
+            <div class="specs-grid">
+                <div class="spec-box">
+                    <h3>Definição Infinita</h3>
+                    <p>Um gráfico vetorial pode ser esticado para a resolução de um cinema ou reduzido para uma tela de celular mantendo as bordas 100% nítidas.</p>
+                </div>
+                <div class="spec-box">
+                    <h3>Animação Cut-out</h3>
+                    <p>Permitindo fatiar as partes vetoriais de um personagem e animá-las utilizando estruturas de esqueletos (bones), gerando leveza técnica extrema.</p>
+                </div>
+                <div class="spec-box">
+                    <h3>Uso Vital em UI/UX</h3>
+                    <p>Mesmo em jogos 3D ultrarrealistas, as interfaces de usuário (ícones, miras, fontes e menus) utilizam tecnologia vetorial para flexibilidade de tela.</p>
+                </div>
+            </div>
+
+            <div class="gallery-title">Jogos Marcantes de Referência</div>
+            <div class="game-gallery">
+                <div class="game-card">
+                    <div class="game-thumb thumb-vec-1"></div>
+                    <div class="game-info">
+                        <h4>Guacamelee!</h4>
+                        <p>Apresenta formas geométricas marcantes, cores vibrantes com traço limpo e estética de recorte impecável.</p>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <div class="game-thumb thumb-vec-2"></div>
+                    <div class="game-info">
+                        <h4>Castle Crashers</h4>
+                        <p>O grande marco da era dourada dos jogos em Flash, baseado em traços cartunescos fluidos e escaláveis.</p>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <div class="game-thumb thumb-vec-3"></div>
+                    <div class="game-info">
+                        <h4>Asteroids (1979)</h4>
+                        <p>O pioneiro histórico que utilizava monitores vetoriais de feixes de elétrons para desenhar linhas puras de luz.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer style="text-align: center; color: #718096; font-size: 0.85rem; margin-top: 40px;">
+        Material de Apoio Didático • Desenvolvido para a UC de Fundamentos do Design de Elementos Gráficos de Jogos Digitais.
+    </footer>
+
+</body>
+</html>
